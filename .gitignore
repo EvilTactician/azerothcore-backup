@@ -1,0 +1,5 @@
+# Local settings (paths and passwords)
+backup.conf
+
+__pycache__/
+*.pyc
