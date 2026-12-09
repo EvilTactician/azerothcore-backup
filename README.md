@@ -1,10 +1,10 @@
-# AzerothCore Backup 0.1.0
+# AzerothCore Backup 0.1.1
 
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![AzerothCore](https://img.shields.io/badge/AzerothCore-WotLK%203.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.1.0-green)](https://github.com/EvilTactician/azerothcore-backup)
+[![Version](https://img.shields.io/badge/Version-0.1.1-green)](https://github.com/EvilTactician/azerothcore-backup)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 </div>

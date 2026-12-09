@@ -25,7 +25,7 @@ import tempfile
 import time
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_CONFIG = SCRIPT_DIR / "backup.conf"
@@ -362,14 +362,20 @@ def describe_repo(repo, name, staging, is_core=False):
         entry["saved"].append(f"patches/{patch.name}")
         problems.append(f"{unpushed} unpushed commit(s)")
 
-    if changes:
+    if any(not line.startswith("??") for line in changes.splitlines()):
         diff = git(repo, "diff", "HEAD", "--binary").stdout
-        if diff.strip():
+        # Ignoring line endings, is anything left? (Hunks, binary or permission changes)
+        real = git(repo, "diff", "HEAD", "--ignore-cr-at-eol").stdout
+        if any(line.startswith(("@@", "Binary files", "old mode", "new mode")) for line in real.splitlines()):
             patch = source_dir / "patches" / f"{name}.diff"
             patch.parent.mkdir(parents=True, exist_ok=True)
             patch.write_text(diff, encoding="utf-8")
             entry["saved"].append(f"patches/{patch.name}")
-        problems.append("local changes")
+            problems.append("local changes")
+        elif diff.strip():
+            problems.append("line endings only (nothing saved)")
+    if any(line.startswith("??") for line in changes.splitlines()):
+        problems.append("untracked files")
 
     # Untracked files; for modules also ignored ones (e.g. a local .env or generated config)
     copied, skipped = copy_untracked(repo, source_dir / "untracked" / name, include_ignored=not is_core)
