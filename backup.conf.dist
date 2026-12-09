@@ -1,0 +1,90 @@
+###################################################################################################
+# AzerothCore Backup - settings
+#
+# Copy this file to backup.conf (next to acbackup.py) and change what you need.
+# backup.conf is never committed to git, so your paths and passwords stay on your machine.
+#
+# Paths may use ~ for your home folder. Lists are comma-separated.
+###################################################################################################
+
+[General]
+
+# Name used at the start of every backup file, e.g. AzerothCore_2026-12-09_094000.tar.gz
+# Letters, numbers, - and _ only.
+ServerName = AzerothCore
+
+# docker = the server runs in Docker (the standard AzerothCore docker compose set-up)
+# native = the server and MySQL run directly on this machine
+Mode = docker
+
+# The AzerothCore source folder (the one with docker-compose.yml, modules/ and data/)
+SourceDir = ~/azerothcore
+
+# Folder with worldserver.conf, authserver.conf, dbimport.conf and modules/*.conf.
+# The whole folder is backed up. Empty = <SourceDir>/env/dist/etc (the Docker default).
+ConfigDir =
+
+# Where finished backups go. This folder must already exist: the script never creates it,
+# so a disconnected drive can't silently turn into a local folder.
+# Use a different drive or a network location, so the backups survive if this machine doesn't.
+#   WSL with a Windows drive Z:   /mnt/z/Backups/AzerothCore
+#   Linux with a mounted share:   /mnt/nas/backups/azerothcore
+#   Windows:                      Z:\Backups\AzerothCore
+Destination =
+
+# How many backups to keep. World database dumps are counted separately, so a run of normal
+# backups never removes your last world dump.
+KeepBackups = 5
+KeepWorldBackups = 2
+
+# Where the backup is put together before it's copied. Empty = the system temp folder.
+TempDir =
+
+[Docker]
+
+# Only used when Mode = docker.
+
+# Folder with the docker-compose files. Empty = SourceDir.
+ComposeDir =
+
+# Files from ComposeDir to back up (missing ones are skipped).
+DockerFiles = docker-compose.yml, docker-compose.override.yml, .env
+
+# Container and compose service names from docker-compose.yml.
+# If the database container isn't running, only that service is started for the backup
+# and stopped again afterwards.
+DatabaseContainer = ac-database
+DatabaseService = ac-database
+WorldserverContainer = ac-worldserver
+
+[Database]
+
+# Login used for the dumps.
+# Docker: leave Password empty to use the database container's own root password.
+User = root
+Password =
+
+# Native mode only:
+Host = 127.0.0.1
+Port = 3306
+# Full paths if they're not on your PATH, e.g. C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.exe
+MysqlDump = mysqldump
+Mysql = mysql
+
+# Every database on the server is backed up, each in its own file (system databases excluded).
+# The world database is only included in a "full" backup and is saved as its own file.
+AuthDatabase = acore_auth
+CharactersDatabase = acore_characters
+WorldDatabase = acore_world
+
+# Databases to leave out entirely, e.g. a test database.
+SkipDatabases =
+
+# Accounts starting with this are playerbots' random bots: they're counted, not listed,
+# in the backup summary. Empty = list every character.
+RandomBotAccountPrefix = rndbot
+
+[Files]
+
+# Any other files or folders to include, e.g. your own scripts.
+ExtraPaths =
