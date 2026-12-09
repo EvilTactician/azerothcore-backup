@@ -15,6 +15,8 @@ progress. The second is a straightforward way back if the server itself is lost.
 
 **Author:** EvilTactician
 
+<img width="777" height="305" alt="image" src="https://github.com/user-attachments/assets/85ce8b85-e940-49c7-9a41-7909bcf6d8e1" />
+
 ## What it backs up
 
 | | |
